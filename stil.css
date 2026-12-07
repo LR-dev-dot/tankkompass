@@ -1,0 +1,72 @@
+/* OpenAI ChatGPT (Codex), 07.12.2026. Gruppenauftrag: «ein besseres Layout der Website». */
+:root {--pine:#123e35; --ink:#192e28; --muted:#50635a; --line:#d8dfd4; --lime:#dbf69a; --paper:#fbfbf5}
+.stApp {background:#fbfbf5;color:var(--ink)}
+[data-testid="stHeader"] {background:transparent}
+[data-testid="stSidebar"] {background:#edf1e7;border-right:1px solid #d8dfd4}
+[data-testid="stSidebar"] [data-testid="stSidebarUserContent"] {padding-top:1.65rem}
+[data-testid="stSidebar"] h3 {font-size:1.05rem;font-weight:740;letter-spacing:-.025em}
+[data-testid="stMainBlockContainer"] {max-width:1480px;padding:2.7rem clamp(1.1rem,3vw,3.8rem) 3.5rem}
+.stApp [data-testid="stHeadingWithActionElements"] h2 {font-size:1.45rem;letter-spacing:-.04em;color:var(--ink)}
+.stApp [data-testid="stHeadingWithActionElements"] h3 {letter-spacing:-.03em;color:var(--ink)}
+.stApp [role="tablist"] {gap:1.7rem;border-bottom:1px solid var(--line)}
+.stApp [role="tab"] {height:2.85rem}
+.stApp [role="tab"] p {font-weight:650}
+.tk-brand {display:flex;align-items:center;gap:.65rem;font-weight:800;font-size:1.35rem;letter-spacing:-.055em;color:var(--pine);margin:0 0 .5rem}
+.tk-mark {width:2.1rem;height:2.1rem;border-radius:50%;background:var(--pine);color:var(--lime);display:grid;place-items:center;font:700 1.45rem/1 Arial}
+.tk-eyebrow {color:#4e6857;text-transform:uppercase;font-size:.71rem;letter-spacing:.12em;font-weight:760}
+.tk-head {border-top:3px solid var(--pine);padding:1.15rem 0 .42rem}
+.tk-line {display:flex;align-items:center;justify-content:space-between;gap:.7rem;flex-wrap:wrap}
+.tk-source {display:inline-flex;align-items:center;gap:.44rem;color:#4c583c;background:#e8eedc;border-radius:30px;padding:.3rem .72rem;font-size:.76rem;font-weight:650}
+.tk-source i {width:7px;height:7px;border-radius:50%;background:#687c38}
+.tk-head h1 {max-width:100%;color:var(--pine);font-size:clamp(2.3rem,4.3vw,4.65rem);line-height:1.04;letter-spacing:-.067em;font-weight:735;margin:.7rem 0 .4rem;padding:0}
+.tk-head p {margin:0;color:var(--muted);font-size:1.04rem;line-height:1.45}
+.tk-label {font-size:.73rem;text-transform:uppercase;letter-spacing:.105em;font-weight:700}
+.tk-win {background:var(--pine);color:#fff;border-radius:18px;box-sizing:border-box;min-height:282px;padding:1.65rem 1.7rem;display:flex;flex-direction:column;justify-content:space-between}
+.tk-win .tk-label {color:#d7eda9}
+.tk-win h2 {font-size:clamp(1.9rem,3.3vw,3.35rem);line-height:1.06;letter-spacing:-.05em;margin:.62rem 0 .3rem;padding:0;color:#fff;overflow-wrap:anywhere}
+.tk-win .tk-place {color:#c8d9d0;font-size:.9rem}
+.tk-win .tk-money {margin:1.1rem 0 .08rem;color:#e1f7b6;font-weight:700;letter-spacing:-.055em;font-size:clamp(2.25rem,3.5vw,3.6rem);line-height:1.04}
+.tk-win .tk-detail {color:#e0e9e2;font-size:.89rem}
+.tk-win .tk-foot {border-top:1px solid #517168;margin-top:1.05rem;padding-top:.78rem;font-size:.88rem}
+.tk-facts {margin:.15rem 0 .55rem;border:1px solid var(--line);border-radius:12px;display:grid;grid-template-columns:repeat(3,1fr);background:#f3f5eb}
+.tk-facts div {padding:.75rem 1.05rem}
+.tk-facts div+div {border-left:1px solid var(--line)}
+.tk-facts small {display:block;color:#536558;font-size:.8rem}
+.tk-facts strong {display:block;font-size:1.18rem;color:var(--pine);letter-spacing:-.045em}
+.tk-scroll {width:100%;overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:#fff}
+.tk-table {width:100%;border-collapse:collapse;font-size:.88rem;font-variant-numeric:tabular-nums}
+.tk-table th,.tk-table td {text-align:right!important;padding:.75rem .8rem!important;border:0!important;border-bottom:1px solid #e3e7df!important;white-space:nowrap}
+.tk-table thead th {background:#eef2e7;color:#40544a;font-size:.77rem}
+.tk-table th:first-child,.tk-table td:first-child,.tk-table th:nth-child(2),.tk-table td:nth-child(2) {text-align:left!important}
+.tk-table tbody tr:first-child {background:#f3f8e8}
+.tk-table tbody tr:last-child td {border-bottom:0!important}
+.tk-table small {display:block;font-size:.71rem;color:#53675c;line-height:1.25}
+.tk-section {margin:1rem 0 .3rem;font-size:1.35rem;font-weight:730;letter-spacing:-.045em}
+.tk-callout {background:#edf4df;border-left:4px solid #4a713e;border-radius:0 9px 9px 0;padding:1rem 1.15rem}
+.tk-callout strong {display:block;font-size:1.13rem;color:var(--pine);margin-bottom:.15rem}
+.tk-callout p {margin:0}
+.tk-caption {font-size:.82rem;color:#53665b;line-height:1.45}
+@media (max-width:700px) {
+ [data-testid="stMainBlockContainer"] {padding-top:3.3rem}
+ .tk-head h1 {font-size:2.6rem}
+ .tk-win{min-height:230px}
+ .tk-facts div {padding:.65rem .48rem}
+ .tk-facts small {font-size:.72rem}
+ .tk-facts strong {font-size:1.04rem}
+ .stApp [role="tablist"] {gap:.65rem}
+ .stApp [role="tab"] p {font-size:.84rem}
+}
+.tk-mark i{display:block;width:11px;height:11px;border-top:2px solid #def5a4;border-right:2px solid #def5a4;position:relative}
+.tk-mark i:after{content:"";position:absolute;right:-1px;top:-1px;width:16px;height:2px;background:#def5a4;transform-origin:100% 50%;transform:rotate(-45deg)}
+.stApp .tk-win [data-testid="stHeadingWithActionElements"] h2{font-size:clamp(1.95rem,3.25vw,3.35rem)!important;font-weight:720!important;letter-spacing:-.052em!important;color:#fff!important}
+.tk-win [data-testid="stHeaderActionElements"]{display:none}
+.st-key-tk_navigation [role="radiogroup"]{border-bottom:1px solid #ced7cb;gap:1.6rem;display:flex;flex-wrap:nowrap}
+.st-key-tk_navigation label[data-baseweb="radio"]{padding:.35rem .05rem .7rem;margin:0;border-bottom:2px solid transparent;display:flex}
+.st-key-tk_navigation label[data-baseweb="radio"]>div:first-child{position:absolute;opacity:0;width:0;height:0}
+.st-key-tk_navigation label[data-baseweb="radio"] p{font-weight:650;color:#456052;margin:0}
+.st-key-tk_navigation label[data-baseweb="radio"]:has(input:checked){border-color:#375e40}
+.st-key-tk_navigation label[data-baseweb="radio"]:has(input:checked) p{color:#173f34}
+.st-key-tk_navigation label[data-baseweb="radio"]:has(input:focus-visible){outline:2px solid #65854a;outline-offset:1px}
+@media(max-width:700px){.st-key-tk_navigation [role="radiogroup"]{gap:1rem}.st-key-tk_navigation label[data-baseweb="radio"] p{font-size:.88rem}}
+@media(min-width:701px){.tk-win{min-height:306px}}
+.tk-facts{margin-top:.45rem}

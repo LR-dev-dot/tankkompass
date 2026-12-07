@@ -1,0 +1,58 @@
+{
+  "train": 22214,
+  "validation": 1908,
+  "test": 2648,
+  "valid_mae": {
+    "Median": 2.228459119496855,
+    "Lineare Regression": 0.9395609343901368,
+    "k-NN (k=3)": 0.7412648497554158,
+    "k-NN (k=7)": 0.771271338724169,
+    "k-NN (k=15)": 0.8572396925227114
+  },
+  "test_mae": {
+    "Median": 2.2327416918429,
+    "Lineare Regression": 1.111395653056558,
+    "k-NN (k=3)": 0.7884944612286002
+  },
+  "wahl": "k-NN (k=3)",
+  "gruppen": {
+    "D": {
+      "n": 66,
+      "mae": 0.5318181818181822
+    },
+    "X": {
+      "n": 1178,
+      "mae": 0.757328805885682
+    },
+    "Z": {
+      "n": 1404,
+      "mae": 0.8267094017094018
+    }
+  },
+  "klassen": [
+    "Compact",
+    "Full-size",
+    "Mid-size",
+    "Minicompact",
+    "Minivan",
+    "Pickup truck: Small",
+    "Pickup truck: Standard",
+    "Special purpose vehicle",
+    "Sport utility vehicle",
+    "Sport utility vehicle: Small",
+    "Sport utility vehicle: Standard",
+    "Station wagon: Mid-size",
+    "Station wagon: Small",
+    "Subcompact",
+    "Two-seater",
+    "Van: Cargo",
+    "Van: Passenger"
+  ],
+  "getriebe": [
+    "A",
+    "AM",
+    "AS",
+    "AV",
+    "M"
+  ]
+}

@@ -1,0 +1,46 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8"><style>
+__LEAFLET_CSS__
+*{box-sizing:border-box} body{margin:0;color:#233d32;font-family:system-ui,sans-serif}
+#map{width:100%;height:306px;border-radius:18px;border:1px solid #cbd6c6;background-color:#eaf0e2;background-image:linear-gradient(#82937919 1px,transparent 1px),linear-gradient(90deg,#82937919 1px,transparent 1px);background-size:32px 32px}
+.pill{background:#fbfcf2f2;border-radius:18px;padding:6px 11px;border:1px solid #cbd6c6;color:#294d3b;font:650 11px system-ui;box-shadow:0 1px 3px #29402c11}
+.rank{background:#fff;border:2px solid #46664a;border-radius:50%;display:grid;place-content:center;color:#224631;font:700 12px system-ui;box-shadow:0 1px 4px #16362c22}
+.win{background:#173e34;color:#e2f2b8;border-color:#173e34}
+.leaflet-bar{box-shadow:none!important;border:1px solid #b9c7b6!important}
+.leaflet-tooltip{font:600 11px system-ui;border:1px solid #c3d1bd;box-shadow:none;color:#304e3d}
+.leaflet-container .leaflet-control-attribution{font:9px system-ui;background:#ffffffdb}
+.maplabel{color:#486d65;letter-spacing:.08em;font:italic 12px Georgia;white-space:nowrap}
+</style></head><body><div id="map" aria-label="Karte mit Ausgangspunkt und nach Gesamtkosten nummerierten Stationen"></div>
+<script>__LEAFLET_JS__</script><script>
+// OpenAI ChatGPT (Codex), 07.12.2026. Auftrag: «ein besseres Layout der Website».
+const data = __PAYLOAD__;
+const map = L.map('map',{scrollWheelZoom:false,preferCanvas:true,zoomControl:false,zoomSnap:.25}).setView(data.start,12);
+map.attributionControl.setPrefix(false);
+L.control.zoom({position:'bottomright'}).addTo(map);
+const pts=[data.start]; if(data.end)pts.push(data.end);
+if(data.demo){
+ L.geoJSON(data.lake,{interactive:false,style:{color:'#9bbfb7',weight:1.4,fillColor:'#b6d4ce',fillOpacity:.9}}).addTo(map);
+ if(data.roads.length)L.polyline(data.roads,{interactive:false,color:'#fffef8',weight:3.2,opacity:.95}).addTo(map);
+ if(data.river.length)L.polyline(data.river,{interactive:false,color:'#a5c9c5',weight:8,opacity:.9}).addTo(map);
+ map.attributionControl.addAttribution('Gewässer: Natural Earth');
+ if(data.roads.length)map.attributionControl.addAttribution('&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank">OpenStreetMap</a>');
+}else{
+ L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank">OpenStreetMap</a>'}).addTo(map);
+}
+if(data.line.length)L.polyline(data.line,{color:'#587c45',weight:4,opacity:.85,dashArray:data.demo?'6 4':null}).addTo(map);
+const textNode=s=>{const el=document.createElement('span');el.textContent=s;return el};
+function anchor(p,label){
+ L.circleMarker(p,{color:'#fff',weight:2,fillColor:'#be652d',fillOpacity:1,radius:6}).addTo(map).bindTooltip(textNode(label));
+}
+anchor(data.start,'Start · '+data.startName);if(data.end)anchor(data.end,'Ziel · '+data.endName);
+for(const s of data.stations){
+ pts.push(s.coord);
+ const pin=L.divIcon({className:s.rank===1?'rank win':'rank',html:String(s.rank),iconSize:[25,25],iconAnchor:[12,12]});
+ const m=L.marker(s.coord,{icon:pin,title:s.rank+'. '+s.name,alt:s.name,zIndexOffset:s.rank===1?1000:0}).addTo(map);
+ if(s.rank===1)m.bindTooltip(textNode(s.name),{direction:'right',offset:[12,0],permanent:true});
+ m.bindPopup(textNode(s.name+' · '+s.price+' €/l · '+s.cost+' € gesamt'));
+}
+for(const coord of data.line)pts.push(coord);
+map.fitBounds(pts,{padding:[30,35],maxZoom:15});
+L.control.scale({position:'bottomleft',imperial:false,maxWidth:85}).addTo(map);
+const legend=L.control({position:'topleft'});legend.onAdd=()=>{const el=L.DomUtil.create('div','pill');el.innerHTML='<span style="color:#be652d">●</span> Start  ·  Ziffer = Rang';return el};legend.addTo(map);
+</script></body></html>
