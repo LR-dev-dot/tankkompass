@@ -6,6 +6,8 @@ import json
 
 import joblib
 import pandas as pd
+from fahrzeuge import read_ratings
+from projektpfade import PROJEKTORDNER
 from sklearn.compose import ColumnTransformer
 from sklearn.dummy import DummyRegressor
 from sklearn.linear_model import LinearRegression
@@ -14,9 +16,6 @@ from sklearn.neighbors import KNeighborsRegressor
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import MinMaxScaler, OneHotEncoder
 from threadpoolctl import threadpool_limits
-
-from . import DATA, MODELS
-from .fahrzeuge import read_ratings
 
 NUM = ["jahr", "hubraum", "zylinder"]
 CAT = ["klasse", "sorte", "getriebeart"]
@@ -81,8 +80,8 @@ def train():
     """Speichere Modell und Messwerte aus demselben Lauf, damit die App beides zeigen kann."""
     with threadpool_limits(limits=1):
         model, report = experiment(read_ratings())
-    joblib.dump(model, MODELS / "verbrauch.joblib", compress=3)
-    (DATA / "verbrauchstest.json").write_text(
+    joblib.dump(model, PROJEKTORDNER / "verbrauch.joblib", compress=3)
+    (PROJEKTORDNER / "verbrauchstest.json").write_text(
         json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8"
     )
     print(json.dumps({k: v for k, v in report.items() if k not in ("klassen", "getriebe")}, indent=2))

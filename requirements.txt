@@ -1,3 +1,10 @@
--r ../requirements.txt
-jupyterlab>=4,<5
-ipykernel>=6,<8
+# Web-App · Python 3.12 · Startdatei app.py
+streamlit==1.52.2
+scikit-learn==1.9.1
+numpy==2.3.5
+pandas==2.2.3
+joblib==1.6.0
+requests>=2.32,<3
+altair==6.4.0
+threadpoolctl>=3.4,<4
+tzdata>=2025.2

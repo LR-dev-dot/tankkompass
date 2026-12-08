@@ -9,11 +9,8 @@ import altair as alt
 import pandas as pd
 import streamlit as st
 import streamlit.components.v1 as components
-
-from . import DATA, ROOT
-from .planung import HORIZONS, forecast, horizon_time, time_comparison
-
-ASSETS = ROOT / "assets"
+from planung import HORIZONS, forecast, horizon_time, time_comparison
+from projektpfade import PROJEKTORDNER
 
 
 def number(value, digits=2):
@@ -43,12 +40,12 @@ def facts(items):
 
 @st.cache_data(show_spinner=False)
 def map_template():
-    markup = (ASSETS / "karte.html").read_text(encoding="utf-8")
+    markup = (PROJEKTORDNER / "karte.html").read_text(encoding="utf-8")
     for marker, name in (("__LEAFLET_CSS__", "leaflet.css"), ("__LEAFLET_JS__", "leaflet.js")):
-        markup = markup.replace(marker, (ASSETS / "leaflet" / name).read_text(encoding="utf-8"))
+        markup = markup.replace(marker, (PROJEKTORDNER / name).read_text(encoding="utf-8"))
 
     def geometry(filename, default):
-        path = ASSETS / filename
+        path = PROJEKTORDNER / filename
         return json.loads(path.read_bytes()) if path.exists() else default
 
     return (
@@ -339,7 +336,7 @@ def laboratory(fuel, scores, report):
             "Die dargestellten 24 Messpunkte stammen aus der gespeicherten Ausgabe des Gruppen-Notebooks. Die Tagesarchive für eine vollständige Wiederholung werden separat benötigt."
         )
         with st.expander("Eine Preisreihe vor dem Training ansehen"):
-            obs = pd.read_csv(DATA / "bft_konstanz_e10.csv")
+            obs = pd.read_csv(PROJEKTORDNER / "bft_konstanz_e10.csv")
             obs["Zeit"] = pd.to_datetime(obs.zeit).dt.tz_localize(None)
             plot(
                 alt.Chart(obs)

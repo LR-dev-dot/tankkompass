@@ -8,8 +8,7 @@ from itertools import pairwise
 from math import asin, ceil, cos, isfinite, radians, sin, sqrt
 
 import requests
-
-from .planung import BERLIN, Snapshot, Station
+from planung import BERLIN, Snapshot, Station
 
 ROOT = "https://api.heigit.org"
 GEO = ROOT + "/pelias/v1/search"

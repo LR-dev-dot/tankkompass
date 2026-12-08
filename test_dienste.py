@@ -5,7 +5,7 @@ OpenAI ChatGPT (Codex), 07.12.2026. Auftrag: «ich möchte dies verbessern».
 import unittest
 from unittest.mock import Mock, patch
 
-from tankkompass.dienste import (
+from dienste import (
     DIRECTIONS,
     GEO,
     MATRIX,
@@ -47,7 +47,7 @@ class ServicesTest(unittest.TestCase):
     def test_full_live_search_with_local_responses(self):
         station = {"id": "a", "name": "Nord", "lat": 47.61, "lng": 9.11, "e10": 2.05, "isOpen": True}
         for planned in (False, True):
-            with self.subTest(planned=planned), patch("tankkompass.dienste.requests.Session") as client:
+            with self.subTest(planned=planned), patch("dienste.requests.Session") as client:
                 session = client.return_value.__enter__.return_value
 
                 def answer(method, url, planned=planned, **kw):

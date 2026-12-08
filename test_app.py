@@ -4,8 +4,8 @@ OpenAI ChatGPT (Codex), 07.12.2026. Auftrag: «ein besseres Layout der Website»
 
 import unittest
 
+from projektpfade import PROJEKTORDNER
 from streamlit.testing.v1 import AppTest
-from tankkompass import ROOT
 
 
 def widget(elements, label):
@@ -14,7 +14,7 @@ def widget(elements, label):
 
 class StreamlitTest(unittest.TestCase):
     def test_demo_and_lab(self):
-        app = AppTest.from_file(str(ROOT / "app.py"), default_timeout=30).run()
+        app = AppTest.from_file(str(PROJEKTORDNER / "app.py"), default_timeout=30).run()
         self.assertFalse(app.exception)
         self.assertTrue(any("72,02 €" in m.value for m in app.markdown))
         widget(app.slider, "Aktueller Füllstand (%)").set_value(80).run()

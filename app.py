@@ -1,6 +1,6 @@
 """Tankkompass – Streamlit-Webanwendung für Tankfahrten in Deutschland.
 OpenAI ChatGPT (Codex), 07.12.2026. Wörtlicher Auftragsauszug: «Mehr Dokumentation, ein besseres Layout der Website und mehr auf die Theorie des Kurses eingehen».
-Grundlage sind die Anwendung, das Preismodell und die Kursmaterialien der Gruppe. Siehe dokumentation/Beitraege.md.
+Grundlage sind die Anwendung, das Preismodell und die Kursmaterialien der Gruppe. Siehe Beitraege.md.
 """
 
 import json
@@ -11,12 +11,12 @@ from html import escape
 import joblib
 import pandas as pd
 import streamlit as st
-from tankkompass import DATA, MODELS, ROOT
-from tankkompass.ansicht import comparison_view, forecast_view, html, laboratory, number
-from tankkompass.demo import demo_snapshot
-from tankkompass.dienste import ServiceError, fetch_snapshot
-from tankkompass.fahrzeuge import FUELS, GRADES, catalog, profiles
-from tankkompass.planung import Car, compare
+from ansicht import comparison_view, forecast_view, html, laboratory, number
+from demo import demo_snapshot
+from dienste import ServiceError, fetch_snapshot
+from fahrzeuge import FUELS, GRADES, catalog, profiles
+from planung import Car, compare
+from projektpfade import PROJEKTORDNER
 from threadpoolctl import threadpool_limits
 
 TRANSMISSIONS = {
@@ -44,13 +44,13 @@ CLASS_NAMES = {
 @st.cache_resource
 def models():
     """Die App liest nur fest mitgelieferte, vom Projektteam ausgewählte Modellartefakte."""
-    return joblib.load(MODELS / "THE_MODEL.joblib"), joblib.load(MODELS / "verbrauch.joblib")
+    return joblib.load(PROJEKTORDNER / "THE_MODEL.joblib"), joblib.load(PROJEKTORDNER / "verbrauch.joblib")
 
 
 @st.cache_data
 def reports():
-    return pd.read_csv(DATA / "preisfehler_november.csv"), json.loads(
-        (DATA / "verbrauchstest.json").read_bytes()
+    return pd.read_csv(PROJEKTORDNER / "preisfehler_november.csv"), json.loads(
+        (PROJEKTORDNER / "verbrauchstest.json").read_bytes()
     )
 
 
@@ -176,7 +176,7 @@ def location_input(source, planned, radius, fuel):
             st.warning("Bitte die Adressfelder ausfüllen.")
         elif not (secret("ORS_API_KEY") and secret("TANKERKOENIG_API_KEY")):
             st.warning(
-                "Für Live-Preise beide persönlichen API-Schlüssel einrichten. Die Konstanz-Demo ist sofort verfügbar."
+                "Die Live-Suche braucht zwei Schlüssel. Wer die Website betreut, trägt sie einmal in Streamlit unter Settings → Secrets ein. Für Beispielpreise wähle links Demo."
             )
         else:
             try:
@@ -201,7 +201,7 @@ def main():
     st.set_page_config(
         page_title="Tankkompass · Tankstellen vergleichen", layout="wide", initial_sidebar_state="auto"
     )
-    html("<style>" + (ROOT / "assets/stil.css").read_text(encoding="utf-8") + "</style>")
+    html("<style>" + (PROJEKTORDNER / "stil.css").read_text(encoding="utf-8") + "</style>")
     trees, consumption_model = models()
     scores, report = reports()
     with st.sidebar:
@@ -239,7 +239,7 @@ def main():
                             st.success("Fahrzeugprofil gespeichert.")
                         except sqlite3.IntegrityError:
                             st.warning("Dieser Profilname ist bereits vergeben.")
-                        except (ValueError, sqlite3.OperationalError) as e:
+                        except (OSError, ValueError, sqlite3.OperationalError) as e:
                             st.warning(str(e))
         arrival = st.checkbox(
             "Preis bei Ankunft berücksichtigen",

@@ -6,9 +6,8 @@ import unittest
 from datetime import datetime
 
 import joblib
-from tankkompass import MODELS
-from tankkompass.demo import demo_snapshot
-from tankkompass.planung import (
+from demo import demo_snapshot
+from planung import (
     BERLIN,
     Car,
     compare,
@@ -16,12 +15,13 @@ from tankkompass.planung import (
     horizon_time,
     time_comparison,
 )
+from projektpfade import PROJEKTORDNER
 
 
 class PlanTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.models = joblib.load(MODELS / "THE_MODEL.joblib")
+        cls.models = joblib.load(PROJEKTORDNER / "THE_MODEL.joblib")
         cls.snapshot = demo_snapshot("e10")
 
     def test_rank_changes_with_volume(self):

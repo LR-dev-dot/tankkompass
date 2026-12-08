@@ -4,7 +4,7 @@ OpenAI ChatGPT (Codex), 07.12.2026. Auftrag: «ein besseres Layout der Website u
 
 from datetime import datetime
 
-from .planung import BERLIN, Snapshot, Station
+from planung import BERLIN, Snapshot, Station
 
 ORIGIN = (47.6631, 9.1726)
 DEST = (47.7598, 8.8405)

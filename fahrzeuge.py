@@ -7,8 +7,7 @@ from contextlib import closing
 from pathlib import Path
 
 import pandas as pd
-
-from . import DATA
+from projektpfade import PROJEKTORDNER
 
 FILES = ("my1995-2014-fuel-consumption-ratings-5-cycle.csv", "my2015-2024-fuel-consumption-ratings.csv")
 COLS = {
@@ -26,7 +25,7 @@ FUELS = {"e10": "Super E10", "e5": "Super E5", "diesel": "Diesel"}
 GRADES = {"X": "Benzin (Regular)", "Z": "Benzin (Premium)", "D": "Diesel"}
 
 
-def read_ratings(data_dir=DATA):
+def read_ratings(data_dir=PROJEKTORDNER):
     """Überführe die kompatiblen Originalspalten in eine Tabelle mit eindeutigen Varianten."""
     rows = pd.concat([pd.read_csv(data_dir / fn, usecols=list(COLS)) for fn in FILES], ignore_index=True)
     rows = rows.rename(columns=COLS)[list(COLS.values())]
@@ -38,7 +37,7 @@ def read_ratings(data_dir=DATA):
     )
 
 
-def build_catalog(data_dir=DATA):
+def build_catalog(data_dir=PROJEKTORDNER):
     """Erzeuge die lokale Katalogdatei aus den CSVs und tausche sie nach dem Aufbau aus."""
     from tempfile import NamedTemporaryFile
 
@@ -56,16 +55,18 @@ def build_catalog(data_dir=DATA):
 
 def catalog(sql, params=()):
     """Lese den mitgelieferten Katalog über eine kurzlebige, schreibgeschützte Verbindung."""
-    uri = (DATA / "fahrzeuge.sqlite").as_uri() + "?mode=ro"
+    uri = (PROJEKTORDNER / "fahrzeuge.sqlite").as_uri() + "?mode=ro"
     with closing(sqlite3.connect(uri, uri=True)) as db:
         return pd.read_sql_query(sql, db, params=params)
 
 
 def profiles(save=None, path=None):
     """Eigene Profile dieser Installation. Parameterbindung schützt auch Namen mit Apostroph."""
-    path = path or DATA / "eigene_profile.sqlite"
+    path = path or PROJEKTORDNER / "data" / "eigene_profile.sqlite"
     if save is None and not path.is_file():
         return []
+    if save is not None:
+        path.parent.mkdir(parents=True, exist_ok=True)
     with closing(sqlite3.connect(path, timeout=10)) as db, db:
         db.execute("""CREATE TABLE IF NOT EXISTS profil
                       (name TEXT PRIMARY KEY, verbrauch REAL NOT NULL, tank REAL NOT NULL, fuel TEXT NOT NULL)""")

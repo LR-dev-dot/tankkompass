@@ -2,20 +2,32 @@
 
 Tankkompass beantwortet zwei Fragen für Autofahrende in Deutschland. Welche erreichbare Station kostet inklusive Anfahrt am wenigsten? Und lohnt es sich nach der Preisprognose, dort später zu tanken? Die deutschsprachige Streamlit-App startet mit einem durchspielbaren Beispiel in Konstanz.
 
-## In drei Minuten zur Demo
+## Die gemeinsame Website starten
 
-Entpackt den Projektordner vollständig. Öffnet ein Terminal in dem Ordner, in dem `app.py` und `requirements.txt` liegen. Getestet mit Python 3.12. Die Installation benötigt Internet, der anschliessende Demobetrieb funktioniert lokal.
+Alle Dateien aus **Tankkompass-Komplett.zip** gehören direkt nebeneinander. Der Einstieg ist `app.py`. Die gleich daneben liegende `requirements.txt` enthält die vollständige Paketliste für die Website. `START_HIER.pdf` führt auf zwei Seiten durch den Upload und die erste Live-Suche.
 
-**macOS und Linux**
+1. Die neue ZIP im Finder unter **Downloads** doppelklicken und den frisch entpackten Ordner **Tankkompass-Komplett** öffnen. Wenn Safari ihn bereits entpackt hat, direkt den Ordner öffnen.
+2. In eurem GitHub-Projekt **Add file → Upload files → choose your files** öffnen. Im entpackten Ordner eine Datei einmal anklicken und **⌘ + A** drücken. Unter Windows gilt **Strg + A**. Auf **Öffnen** klicken. Alle ausgewählten Dateien sind gewöhnliche Einzeldateien. [Upload für euer Repository](https://github.com/LR-dev-dot/tankkompass/upload/main)
+3. Alle Dateien zusammen auf `main` mit **Commit changes** speichern. Gleichnamige Projektdateien erhalten damit die neue Fassung. Streamlit erkennt die Änderung und startet die bestehende App neu. [Eure Website](https://lr-dev-dot-tankkompass-app-dwbeib.streamlit.app) · [Wie Streamlit Aktualisierungen übernimmt](https://docs.streamlit.io/deploy/streamlit-community-cloud/manage-your-app)
+4. Bei einem neuen Streamlit-Projekt mit dem GitHub-Konto anmelden und **Create app → Yup, I have an app** wählen. Für eure Gruppe gelten **Repository** `LR-dev-dot/tankkompass`, **Branch** `main` und **Main file path** `app.py`. Unter **Advanced settings** Python **3.12** wählen und das Feld **Secrets** für den Demostart leer lassen. **Save → Deploy**. [Streamlit Community Cloud](https://share.streamlit.io/)
+5. Sobald die Seite **Tankstellen vergleichen** zeigt, lässt sich die Demo testen. Mit **Share → Copy link** erhaltet ihr den Gruppenlink. Für eine private Website in den App-Einstellungen unter **Sharing** die Sichtbarkeit **Only specific people can view this app** wählen und die Gruppenmitglieder über **Share → Invite** einladen. [Streamlit-Hilfe zum Teilen](https://docs.streamlit.io/deploy/streamlit-community-cloud/share-your-app)
+
+## Auf dem eigenen Mac mit Conda starten
+
+Für die gemeinsame Website reichen die obigen Schritte. Für eine lokale Vorführung zuerst den entpackten Projektordner im Terminal öffnen. Dazu `cd` und ein Leerzeichen tippen, den Ordner aus dem Finder ins Terminal ziehen und erst dann **Enter** drücken. `ls app.py requirements.txt` zeigt im richtigen Ordner beide Dateien an.
+
+Auf einem Mac mit Conda diese Befehle nacheinander ausführen. Wenn die Umgebung `tankkompass` bereits Python 3.12 enthält, mit `conda activate tankkompass` beginnen.
 
 ```bash
-python3.12 -m venv .venv
-source .venv/bin/activate
+conda create -n tankkompass python=3.12 pip -y
+conda activate tankkompass
 python -m pip install -r requirements.txt
 python -m streamlit run app.py
 ```
 
-**Windows PowerShell**
+Das Terminal gibt die lokale Adresse aus, meist `http://localhost:8501`. Mit **Control + C** lässt sich die lokale App beenden. Bei späteren Starts genügen der Wechsel in den Projektordner, das Aktivieren der Umgebung und der letzte Startbefehl.
+
+**Windows mit Python 3.12.** Im entpackten Projektordner in PowerShell ausführen.
 
 ```powershell
 py -3.12 -m venv .venv
@@ -23,7 +35,7 @@ py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe -m streamlit run app.py
 ```
 
-Öffnet die von Streamlit angezeigte lokale Adresse. Normalerweise ist das `http://localhost:8501`. Die Startansicht enthält vier fiktive Stationen mit Beispielpreisen. Der eingezeichnete Strassenausschnitt ist echtes Kartenmaterial. Die Demo-Entfernungen und die Beispielroute sind für den Unterricht vorgegeben.
+Die Installation benötigt Internet. Die lokale Demo verwendet mitgelieferte Preise, Modelle, Kartenlinien und den Fahrzeugkatalog.
 
 ### Ein Experiment für die Vorführung
 
@@ -35,16 +47,19 @@ py -3.12 -m venv .venv
 
 ### Live-Suche einrichten
 
-Für aktuelle Preise werden ein persönlicher Tankerkönig-Schlüssel und ein HeiGIT-Schlüssel für Pelias und openrouteservice benötigt. Registrierungs- und API-Informationen stehen bei [Tankerkönig](https://creativecommons.tankerkoenig.de/) und [HeiGIT](https://api.heigit.org/).
+Für aktuelle Preise trägt die Person, die die Website betreut, zwei Zugangsschlüssel ein. Alle Besucher können die fertig eingerichtete Live-Suche benutzen. Die Demo verwendet die mitgelieferten Beispieldaten.
 
-Kopiert `.streamlit/secrets.toml.example` nach `.streamlit/secrets.toml`. Tragt die Schlüssel rechts in die Anführungszeichen ein. Derselbe Name funktioniert als Umgebungsvariable oder in den Streamlit-Cloud-Secrets.
+- **Tankerkönig** liefert aktuelle Preise und Öffnungsstatus in Deutschland. Im Antrag die Kategorie **Forschung/Lehre**, den Projektzweck und die Website-Adresse angeben. Der Anbieter prüft den Antrag und schickt den Schlüssel per E-Mail. [Schlüssel beantragen](https://onboarding.tankerkoenig.de/)
+- **HeiGIT** liefert Koordinaten und Fahrwege über Pelias und openrouteservice. Nach der Registrierung den vollständigen API-Schlüssel im Dashboard kopieren. [Konto erstellen](https://account.heigit.org/signup) · [Dashboard](https://account.heigit.org/)
+
+In der Streamlit-Übersicht bei der App auf **⋮ → Settings → Secrets** klicken. Die beiden folgenden Zeilen einsetzen und die Platzhalter zwischen den geraden Anführungszeichen ersetzen. Echte Schlüssel bleiben in diesem geschützten Feld. [Streamlit-Übersicht](https://share.streamlit.io/)
 
 ```toml
-ORS_API_KEY = ""
-TANKERKOENIG_API_KEY = ""
+ORS_API_KEY = "HIER_HEIGIT_EINFUEGEN"
+TANKERKOENIG_API_KEY = "HIER_TANKERKOENIG_EINFUEGEN"
 ```
 
-Startet die App nach dem Einrichten neu. Wählt **Live**, gebt Start und gegebenenfalls Ziel in Deutschland ein und klickt auf **Live-Preise abrufen**. Der angezeigte Preisstand ist die Abrufzeit. Gleiche Suchen bleiben fünf Minuten im Cache. Ein Ergebnis bleibt beim Einstellen des Fahrzeugs mit seinem ursprünglichen Zeitstempel sichtbar. Eine erneute Suche aktualisiert es nach Ablauf des Caches. Der Demo- und der Live-Modus haben getrennte Datenquellen.
+**Save** klicken. Auf der Website **Live → Im Umkreis → Super E10** wählen, **Konstanz** eingeben und **Live-Preise abrufen** anklicken. Die App zeigt die Abrufzeit in deutscher Ortszeit. Gleiche Suchen werden fünf Minuten zwischengespeichert. Lokale Installationen können auch die gleichnamigen Umgebungsvariablen oder eine private Streamlit-Secrets-Datei verwenden.
 
 Die Live-Suche verwendet gerichtete Strassenmatrizen. Standardmässig werden alle gefundenen offenen Stationen mit gültigem Preis der gewählten Sorte geroutet. Eine Begrenzung auf die günstigsten 10 oder 25 Literpreise ist wählbar. Bei langen Routen kann es zwischen den maximal acht Suchkreisen Lücken geben. Ausfälle und die gewählte Vorauswahl werden über der Ergebnistabelle angezeigt. Bei einem falschen Schlüssel oder ausgeschöpftem Kontingent erscheint eine Meldung. Für die Präsentation steht die lokale Demo bereit. Die Projektfassung wurde mit lokalen API-Testantworten geprüft. Ein Ende-zu-Ende-Abruf mit persönlichen Schlüsseln steht für eure Installation aus.
 
@@ -64,20 +79,20 @@ Als Preisbasis gilt der Ausgangspreis. Bei aktivierter Ankunftsprognose gilt inn
 
 ## Wo findet ihr was?
 
-| Datei oder Ordner | Wofür ihr ihn braucht |
+| Datei | Wofür ihr sie braucht |
 |---|---|
 | `app.py` | Eingaben, Suchablauf, Zustandsverwaltung und Streamlit-Oberfläche |
-| `tankkompass/planung.py` und `demo.py` | Kostenformeln, Reichweite, Preis- und Warteentscheidung, nachvollziehbares Beispielszenario |
-| `tankkompass/dienste.py` | Standort, Suchkreise, Stationsfilter und gerichtete Routenmatrix |
-| `tankkompass/fahrzeuge.py` | Einheitliche CSV-Spalten, SQLite-Katalog und lokale Fahrzeugprofile |
-| `tankkompass/verbrauchsmodell.py` | Training, Validierung und Test der Verbrauchsschätzung |
-| `tankkompass/ansicht.py` und `assets/` | Ergebnisansicht, lokale interaktive Karte und Diagramme |
-| `data/` und `modelle/` | Zwei Original-Fahrzeugdateien, SQLite-Katalog, veröffentlichte Messpunkte der Notebook-Ausgabe, Modelle |
-| `training/Kurslabor.ipynb` | Vollständig mitgelieferter Versuch mit k-NN, linearer Regression und Median |
-| `training/Preisprognose.ipynb` | Aufbereitete Endfassung der ursprünglichen Trainingszellen mit optionalem Archivdownload |
-| `dokumentation/Projektleitfaden.pdf` | Rechenbeispiel, Lernziele, Modelltests und Vorschlag für die Videodemo |
-| `dokumentation/Beitraege.md` | Ausfüllbare Beitragsmatrix, KI-Nachweis, Abgabe und Quellen |
-| `tests/` | Wiederholbare Prüfungen des Rechenkerns, der API-Verträge und des App-Einstiegs |
+| `planung.py` und `demo.py` | Kostenformeln, Reichweite, Preis- und Warteentscheidung, nachvollziehbares Beispielszenario |
+| `dienste.py` | Standort, Suchkreise, Stationsfilter und gerichtete Routenmatrix |
+| `fahrzeuge.py` | Einheitliche CSV-Spalten, SQLite-Katalog und lokale Fahrzeugprofile |
+| `verbrauchsmodell.py` | Training, Validierung und Test der Verbrauchsschätzung |
+| `ansicht.py`, `stil.css` und `karte.html` | Ergebnisansicht, lokale interaktive Karte und Diagramme |
+| `*.csv`, `fahrzeuge.sqlite`, `verbrauchstest.json` und `*.joblib` | Zwei Original-Fahrzeugdateien, SQLite-Katalog, veröffentlichte Messpunkte der Notebook-Ausgabe, Modelle |
+| `Kurslabor.ipynb` | Vollständig mitgelieferter Versuch mit k-NN, linearer Regression und Median |
+| `Preisprognose.ipynb` | Aufbereitete Endfassung der ursprünglichen Trainingszellen mit optionalem Archivdownload |
+| `Projektleitfaden.pdf` | Rechenbeispiel, Lernziele, Modelltests und Vorschlag für die Videodemo |
+| `Beitraege.md` | Ausfüllbare Beitragsmatrix, KI-Nachweis, Abgabe und Quellen |
+| `test_*.py` | Wiederholbare Prüfungen des Rechenkerns, der API-Verträge und des App-Einstiegs |
 
 ## Daten, Training und Übertragbarkeit
 
@@ -94,15 +109,15 @@ April–Oktober 2026 lieferten die Lernbeispiele. Der Test betrifft November 202
 Im aktivierten Projektumfeld, vom Hauptordner aus.
 
 ```bash
-python -m unittest discover -s tests -v
-python -m tankkompass.fahrzeuge
-python -m tankkompass.verbrauchsmodell
+python -m unittest discover -v
+python -m fahrzeuge
+python -m verbrauchsmodell
 ```
 
-Der Katalogaufbau ersetzt die erzeugte Katalogdatei. Eigene Fahrzeugprofile werden getrennt in `data/eigene_profile.sqlite` gespeichert und sind innerhalb derselben Installation sichtbar. Der Verbrauchslauf erstellt `modelle/verbrauch.joblib` und `data/verbrauchstest.json` neu. Die ausgelieferte App verwendet bereits trainierte Modelle. Die scikit-learn-Version passt zum Gruppenexport.
+Der Katalogaufbau ersetzt die erzeugte Katalogdatei. Bei der ersten Speicherung eines Fahrzeugprofils legt die App den Ordner `data` an. Eigene Fahrzeugprofile werden in `data/eigene_profile.sqlite` gespeichert und sind innerhalb derselben Installation sichtbar. Der Verbrauchslauf erstellt `verbrauch.joblib` und `verbrauchstest.json` neu. Die ausgelieferte App verwendet bereits trainierte Modelle. Die scikit-learn-Version passt zum Gruppenexport.
 
-Für Jupyter installiert ihr zusätzlich `python -m pip install -r training/requirements.txt` und startet `python -m jupyter lab`. Im Preisnotebook ist der Archivordner konfigurierbar. Bei vorhandenen Tagesdateien ist kein Download erforderlich. Ein Neulauf schreibt in `training/neulauf/`. Die App nutzt weiterhin den mitgelieferten Gruppenexport, bis ihr gezielt ein neues Modell samt passender Evaluation übernehmt.
+Für Jupyter installiert ihr zusätzlich `python -m pip install -r notebook-pakete.txt` und startet `python -m jupyter lab`. Im Preisnotebook ist der Archivordner konfigurierbar. Bei vorhandenen Tagesdateien ist kein Download erforderlich. Die 244 historischen Tankerkönig-Tagesdateien können separat in `preisarchiv/` bereitgestellt werden. Ein Neulauf schreibt in `preistraining_ergebnis/`. Die App nutzt weiterhin den mitgelieferten Gruppenexport, bis ihr gezielt ein neues Modell samt passender Evaluation übernehmt.
 
 ## Kursunterlagen und Bewertungsnachweis
 
-Die Zuordnung zu konkreten Kursfolien, die Ergebnisinterpretation und die Videodemo stehen im Projektleitfaden. Die Beiträge und der Einsatz von GenAI müssen den tatsächlichen Arbeiten der Gruppe entsprechen. Quellen, Nachweisvorlage und die noch persönlich zu erbringenden Abgabeteile findet ihr unter [Beiträge und Quellen](dokumentation/Beitraege.md).
+Die Zuordnung zu konkreten Kursfolien, die Ergebnisinterpretation und die Videodemo stehen im Projektleitfaden. Die Beiträge und der Einsatz von GenAI müssen den tatsächlichen Arbeiten der Gruppe entsprechen. Quellen, Nachweisvorlage und die noch persönlich zu erbringenden Abgabeteile findet ihr unter [Beiträge und Quellen](Beitraege.md).
